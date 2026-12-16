@@ -36,12 +36,12 @@
 # check is not vacuous. `SKIP_VERIFY=1` skips the jar comparison (debugging only).
 set -euo pipefail
 
-CLONE=${CAMPAIGN_ROOT:?set CAMPAIGN_ROOT to a checkout of the ATM10-Horizon campaign tree}
-PORT=$CLONE/ports/mcwtrpdoors
-SHARED=$CLONE/ports/_shared/bin/horizon-1d63e0a5
+CLONE=${CLONE:-$PWD}
+PORT=${PORT:-$CLONE}
+SHARED=$CLONE/ports/_shared/bin/horizon-11cd443
 CTL=${CTL:-$SHARED/horizon-ctl}
 GAME=${GAME:-$SHARED/horizon-client}
-RES=${RES:-${HORIZON_RES:-.local/horizon-client/26.3}}
+RES=${RES:-${HORIZON_RES:-/home/adlf/Desktop/horizon/.local/horizon-client/26.3}}
 SOCK=${SOCK:-/tmp/opencode/mcwtrpdoors-e2e.sock}
 NEGATIVE=${NEGATIVE:-0}
 SKIP_VERIFY=${SKIP_VERIFY:-0}

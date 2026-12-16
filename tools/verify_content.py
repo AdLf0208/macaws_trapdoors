@@ -128,7 +128,7 @@ def main() -> int:
     ap.add_argument(
         "--resources",
         default=os.environ.get(
-            "HORIZON_RES", ".local/horizon-client/26.3"
+            "HORIZON_RES", "/home/adlf/Desktop/horizon/.local/horizon-client/26.3"
         ),
     )
     args = ap.parse_args()
